@@ -46,7 +46,13 @@ const STATUS_LABEL: Record<string, string> = {
   COMPLETE: "Complete",
 };
 
-export default function SuggestionsPanel({ planId }: { planId: string }) {
+export default function SuggestionsPanel({
+  planId,
+  onChanged,
+}: {
+  planId: string;
+  onChanged?: () => void;
+}) {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [blocks, setBlocks] = useState<DBBlock[]>([]);
   const [taskTitles, setTaskTitles] = useState<Record<string, string>>({});
@@ -115,6 +121,7 @@ export default function SuggestionsPanel({ planId }: { planId: string }) {
       return;
     }
     await load();
+    onChanged?.();
   }
 
   function toggleBlock(id: string, index: number) {
@@ -280,25 +287,6 @@ export default function SuggestionsPanel({ planId }: { planId: string }) {
           );
         })}
       </ul>
-
-      <div className="mt-5 border-t pt-3">
-        <h3 className="text-sm font-medium">Current schedule</h3>
-        {blocks.length === 0 ? (
-          <p className="text-sm text-gray-500">No accepted sessions yet.</p>
-        ) : (
-          <ul className="mt-1 space-y-1 text-sm">
-            {blocks.map((b) => (
-              <li key={b.id}>
-                <strong>{b.date.slice(0, 10)}</strong> · {b.hours} h ·{" "}
-                {b.task?.title ?? "(no task)"} ·{" "}
-                <span className="text-gray-600">
-                  {STATUS_LABEL[b.status] ?? b.status}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
     </section>
   );
 }

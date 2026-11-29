@@ -92,3 +92,18 @@ export const resourceSchema = z.object({
 });
 
 export const resourceUpdateSchema = resourceSchema.partial();
+
+export const blockSchema = z.object({
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date")
+    .refine((v) => !isNaN(Date.parse(v)), "Invalid date"),
+  hours: z
+    .number({ message: "Hours must be a number" })
+    .min(0.25, "At least 0.25 hours")
+    .max(16, "At most 16 hours"),
+  taskId: z.string().nullable().optional(),
+  status: z.enum(STATUSES).optional(),
+});
+
+export const blockUpdateSchema = blockSchema.partial();

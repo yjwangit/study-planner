@@ -3,6 +3,8 @@ import SuggestionsPanel from "@/components/SuggestionsPanel";
 import { useEffect, useMemo, useState } from "react";
 import { AvailabilityAnalyzer } from "@/lib/availability";
 import Link from "next/link";
+import SchedulePanel from "@/components/SchedulePanel";
+import ProgressPanel from "@/components/ProgressPanel";
 
 type Outcome = { id: string; description: string };
 type Task = {
@@ -65,6 +67,7 @@ export default function PlanDetailClient({
   const [deadline, setDeadline] = useState("");
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [scheduleKey, setScheduleKey] = useState(0);
 
   const [newOutcome, setNewOutcome] = useState<Record<string, string>>({});
   const [outcomeError, setOutcomeError] = useState<Record<string, string>>({});
@@ -336,7 +339,21 @@ export default function PlanDetailClient({
         </section>
       )}
 
-      <SuggestionsPanel planId={planId} />
+      <ProgressPanel
+        planId={planId}
+        subjects={subjects}
+        refreshKey={scheduleKey}
+      />
+      <SuggestionsPanel
+        planId={planId}
+        onChanged={() => setScheduleKey((k) => k + 1)}
+      />
+      <SchedulePanel
+        planId={planId}
+        hoursPerDay={plan.hoursPerDay}
+        refreshKey={scheduleKey}
+        onChanged={() => setScheduleKey((k) => k + 1)}
+      />
 
       <form onSubmit={addSubject} className="mb-8 space-y-3 rounded border p-4">
         <h2 className="font-semibold">Add a subject</h2>
