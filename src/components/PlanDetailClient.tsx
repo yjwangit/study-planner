@@ -5,6 +5,7 @@ import { AvailabilityAnalyzer } from "@/lib/availability";
 import Link from "next/link";
 import SchedulePanel from "@/components/SchedulePanel";
 import ProgressPanel from "@/components/ProgressPanel";
+import PracticeQuestions from "@/components/PracticeQuestions";
 
 type Outcome = { id: string; description: string };
 type Task = {
@@ -354,6 +355,8 @@ export default function PlanDetailClient({
         refreshKey={scheduleKey}
         onChanged={() => setScheduleKey((k) => k + 1)}
       />
+
+      <PracticeQuestions subjects={subjects} />
 
       <form onSubmit={addSubject} className="mb-8 space-y-3 rounded border p-4">
         <h2 className="font-semibold">Add a subject</h2>

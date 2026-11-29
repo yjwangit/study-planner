@@ -107,3 +107,32 @@ export const blockSchema = z.object({
 });
 
 export const blockUpdateSchema = blockSchema.partial();
+
+export const questionCreateSchema = z.object({
+  question: z
+    .string()
+    .trim()
+    .min(5, "Question is too short")
+    .max(500, "Question is too long"),
+  answer: z
+    .string()
+    .trim()
+    .min(1, "Answer is required")
+    .max(1500, "Answer is too long"),
+});
+
+export const generateQuestionsSchema = z.object({
+  count: z.number().int().min(1).max(10).optional(),
+});
+
+export const questionUpdateSchema = z.object({
+  question: z
+    .string()
+    .trim()
+    .min(5, "Question is too short")
+    .max(500)
+    .optional(),
+  answer: z.string().trim().min(1, "Answer is required").max(1500).optional(),
+  rating: z.number().int().min(1).max(5).optional(),
+  correction: z.string().trim().max(1000).optional(),
+});
