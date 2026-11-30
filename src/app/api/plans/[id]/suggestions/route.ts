@@ -9,6 +9,8 @@ import {
   type GenInput,
 } from "@/lib/planGenerator";
 
+export const maxDuration = 60;
+
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function GET(_req: Request, { params }: Ctx) {

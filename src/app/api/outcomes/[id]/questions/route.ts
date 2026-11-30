@@ -7,6 +7,8 @@ import {
   questionCreateSchema,
 } from "@/lib/validators";
 
+export const maxDuration = 60;
+
 type Ctx = { params: Promise<{ id: string }> };
 
 async function findOutcome(id: string, userId: string) {
