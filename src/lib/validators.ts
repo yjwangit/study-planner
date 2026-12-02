@@ -136,3 +136,20 @@ export const questionUpdateSchema = z.object({
   rating: z.number().int().min(1).max(5).optional(),
   correction: z.string().trim().max(1000).optional(),
 });
+
+export const tipUpdateSchema = z.object({
+  status: z.enum(["PENDING", "ACCEPTED", "DISMISSED"]).optional(),
+  title: z
+    .string()
+    .trim()
+    .min(3, "Title is too short")
+    .max(120, "Title is too long")
+    .optional(),
+  detail: z
+    .string()
+    .trim()
+    .min(3, "Tip text is too short")
+    .max(600, "Tip text is too long")
+    .optional(),
+  rating: z.number().int().min(1).max(5).optional(),
+});

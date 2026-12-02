@@ -6,6 +6,7 @@ import Link from "next/link";
 import SchedulePanel from "@/components/SchedulePanel";
 import ProgressPanel from "@/components/ProgressPanel";
 import PracticeQuestions from "@/components/PracticeQuestions";
+import TimeTipsPanel from "@/components/TimeTipsPanel";
 
 type Outcome = { id: string; description: string };
 type Task = {
@@ -355,6 +356,8 @@ export default function PlanDetailClient({
         refreshKey={scheduleKey}
         onChanged={() => setScheduleKey((k) => k + 1)}
       />
+
+      <TimeTipsPanel planId={planId} />
 
       <PracticeQuestions subjects={subjects} />
 
